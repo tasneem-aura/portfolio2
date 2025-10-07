@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إدخال معلومات تطبيق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<style>
+    body {
+        font-family: 'Cairo', Arial, sans-serif;    background-color: #eef2f7;
+        color: #1a202c;      margin: 0;
+        padding: 0;     text-align: center;
+    }
+
+    h1 {     margin: 30px 0 20px;     color: #1e3a8a;
+    }
+
+    form {
+       width: 90%;       max-width: 600px;
+        margin: 0 auto 40px;       background: #fff;      padding: 20px;       border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);       text-align: right;
+    }
+
+
+    label {
+        display: block;
+          margin-top: 15px;    font-weight: 600;
+        font-size: 1.05em;
+     color: #1e3a8a;
+    }
+
+    .input-field {
+       width: 100%;
+        padding: 10px;    margin-top: 6px;       border-radius: 6px;
+       border: 1px solid #ccc;    box-sizing: border-box;
+       font-size: 1em;
+      color: #222;
+    }
+
+    textarea.input-field {
+     resize: vertical;
+    }
+
+    input[type="submit"] {
+       margin-top: 20px;
+    padding: 10px 15px;
+          border: none;
+        border-radius: 6px;
+     background-color: #3b82f6;
+     color: white;
+           cursor: pointer;
+     font-weight: bold;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #2563eb;
+    }
+
+    .error {
+           color: red;
+        font-size: 0.9em;
+         margin-top: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>إضافة تطبيق جديد</h1>
+
+<form id="addAppForm">
+      <label for="appName">اسم التطبيق (أحرف إنجليزية فقط)</label>
+    <input type="text" id="appName" class="input-field" name="appName" required>
+          <div class="error" id="appNameError"></div>
+
+    <label for="company">الشركة المصنعة (أحرف إنجليزية فقط)</label>
+           <input type="text" id="company" class="input-field" name="company" required>
+    <div class="error" id="companyError"></div>
+
+    <label for="url">الموقع الإلكتروني</label>
+            <input type="text" id="url" class="input-field" name="url" required>
+       <div class="error" id="urlError"></div>
+
+    <label for="price">مجاني أم مدفوع</label>
+    <select id="price" class="input-field" name="price" required>
+           <option value="">اختر</option>
+             <option value="مجاني">مجاني</option>
+        <option value="مدفوع">مدفوع</option>
+           </select>
+
+      <label for="usage">مجال الاستخدام</label>
+          <select id="usage" class="input-field" name="usage" required>
+            <option value="">اختر</option>
+        <option>Robotics</option>
+                <option>Education</option>
+          <option>E-Commerce</option>
+          <option>AI</option>
+         </select>
+
+       <label for="description">شرح مختصر</label>
+      <textarea id="description" class="input-field" rows="4" name="description" required></textarea>
+
+      <input type="submit" value="إرسال">
+</form>
+
+<script>
+$(function(){
+
+    $("#addAppForm").on("submit", function(e){
+          e.preventDefault();
+        $(".error").text("");
+            let valid = true;
+
+        const name = $("#appName").val().trim();
+          const comp = $("#company").val().trim();
+           const url = $("#url").val().trim();
+  
+           if(!/^[A-Za-z]+$/.test(name)){
+              $("#appNameError").text("اسم التطبيق يجب أن يكون بالأحرف الإنجليزية فقط");
+                valid = false;
+        }
+
+           if(!/^[A-Za-z ]+$/.test(comp)){
+               $("#companyError").text("اسم الشركة يجب أن يكون بالأحرف الإنجليزية فقط");
+              valid = false;
+        }
+
+          try {
+              new URL(url);
+          } catch {
+               $("#urlError").text("الرجاء إدخال رابط صحيح");
+               valid = false;
+        }
+
+        if(!valid) return;
+
+        const appData = {
+            name: name,
+              company: comp,
+               url: url,
+             price: $("#price").val(),
+                 usage: $("#usage").val(),
+              description: $("#description").val()
+        };
+
+           sessionStorage.setItem("newApp", JSON.stringify(appData));
+ 
+          window.location.href = "apps.html";
+    });
+
+});
+</script>
+
+</body>
+</html>

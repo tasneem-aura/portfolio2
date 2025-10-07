@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الصفحة الرئيسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<style>
+    body {
+       font-family: 'Cairo', Arial, sans-serif;
+     background-color: #eef2f7;
+   color: #1a202c;
+       margin: 0;
+   padding: 0;
+  text-align: center; }
+
+
+    nav {   background-color: #3b82f6;      padding: 10px 0;   }
+
+    nav a {
+  color: #fff;
+    margin: 0 12px;
+    text-decoration: none;
+       font-weight: 600;
+    font-size: 1em    }
+
+    nav a:hover {
+       text-decoration: underline;  }
+
+
+    h1 {    margin: 30px 0 20px;
+     color: #1e3a8a;
+   }
+
+ 
+    table {
+    width: 85%;
+margin: 0 auto 20px;
+    border-collapse: collapse;
+   background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);      font-size: 1em;
+    }
+
+    th, td {
+     padding: 10px;
+   border: 1px solid #e2e8f0;    text-align: center;
+    }
+
+    th {    background-color: #3b82f6;
+     color: white;
+    }
+
+    tr:hover {
+      background-color: #e0e7ff;
+    }
+
+
+    .btn { display: inline-block;
+    margin: 20px 0;
+  padding: 10px 25px;
+     border-radius: 6px;
+  background-color: #3b82f6;
+   color: white;
+      text-decoration: none;
+  transition: 0.3s;   }
+
+    .btn:hover {
+        background-color: #2563eb;
+ }
+
+
+    p {
+        margin-bottom: 30px;
+  font-size: 1em;    }
+
+
+    .info {
+        font-size: 1em;
+        color: #1a202c;
+    }
+
+</style>
+</head>
+<body>
+
+ <nav>
+        <a href="home.html">الرئيسية</a>
+  <a href="AboutUs.html">من نحن</a>
+    <a href="apps.html">التطبيقات</a> </nav>
+
+    <h1>التعريف بتطبيقات الذكاء الاصطناعي</h1>
+
+    <table>
+        <thead>
+        <tr>
+             <th>الاسم</th>
+        <th>الاسم بالإنجليزية</th>
+             <th>الرقم الجامعي</th>
+           </tr>
+        </thead>
+        <tbody>
+           <tr><td>حسان</td><td>hassan</td><td>245314</td></tr>
+      <tr><td>قاسم</td><td>kaseem</td><td>317829</td></tr>
+            <tr><td>آلاء</td><td>alaa</td><td>272146</td></tr>
+     <tr><td>تسنيم</td><td>tasneem</td><td>299973</td></tr>
+            <tr><td>صفا</td><td>safaa</td><td>251300</td></tr>     </tbody>
+    </table>
+
+    <a href="#" class="btn" id="shareBtn">انشر موقعنا من هنا</a>
+
+    <p>الموقع بإعداد طلاب معهد الحاسوب من الجامعة الافتراضية السورية</p>
+
+    <script>
+    $(function(){
+
+
+        $("tbody tr").hover(    function(){ $(this).css("background-color","#dbeafe"); },
+     function(){ $(this).css("background-color","white"); }
+        );
+
+
+        $("#shareBtn").click(function(e){
+    e.preventDefault();
+     alert("شكراً لمشاركتك موقعنا!");
+        sessionStorage.setItem("sharedFrom", "home.html");
+        });
+
+    const from = sessionStorage.getItem("sharedFrom");
+     if(from && from === "home.html"){
+    console.log("تمت المشاركة من الصفحة الرئيسية");   }
+
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>التطبيقات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <style>
+        body {
+              font-family: 'Cairo', Arial, sans-serif;
+              background-color: #f0f4f8;
+                color: #1a202c;    margin: 0;
+            padding: 0;
+               text-align: center;
+          }
+
+        nav {    background-color: #3b82f6;          padding: 10px 0;  }
+
+        nav a {
+         color: white;
+            margin: 0 15px;    text-decoration: none;          font-weight: bold;     }
+
+        nav a:hover { text-decoration: underline; }
+
+        h1 {         margin-top: 30px;
+            color: #1e3a8a;
+   }
+
+        table {
+       width: 90%;
+        margin: 20px auto;
+    border-collapse: collapse;
+    background-color: white;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+          padding: 12px;
+       border: 1px solid #e2e8f0;
+          text-align: center;
+        }
+
+        th {
+          background-color: #3b82f6;        color: white;
+        }
+
+        tr:hover { background-color: #e0e7ff; }
+
+        input[type="button"], button {
+     padding: 8px 14px;
+            border: none;
+         border-radius: 6px;
+        background-color: #3b82f6;
+               color: white;
+    cursor: pointer;
+        font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        input[type="button"]:hover, button:hover {
+    background-color: #2563eb;
+        }
+
+        .details {
+            display: none;
+    text-align: right;
+         padding: 10px;
+          background-color: #f9fafb;
+       border-top: 1px solid #e2e8f0;
+        }
+
+        .details img {
+         max-width: 80px;
+            vertical-align: middle;
+           margin-left: 10px;
+        }
+
+        .add-btn {
+              display: inline-block;
+     margin: 25px auto 40px auto;
+       background-color: #10b981;
+        }
+
+        .add-btn:hover {
+    background-color: #059669;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+  <a href="home.html">الصفحة الرئيسية</a>
+          <a href="AboutUs.html">من نحن</a>
+        <a href="apps.html">التطبيقات</a>
+    </nav>
+
+    <h1>التطبيقات</h1>
+
+    <table>
+        <thead>
+       <tr>
+             <th>اسم التطبيق</th>
+             <th>اسم الشركة المطورة</th>
+            <th>مجال الاستخدام</th>
+         <th>مجاني/غير مجاني</th>
+             <th>إظهار التفاصيل</th>
+         </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+        <td>ChatGPT</td>
+           <td>OpenAI</td>
+          <td>المساعدة الكتابية، المحادثة</td>
+          <td>مجاني + مدفوع</td>
+                <td><input type="button" value="تفاصيل" onclick="toggleDetails('chatgpt')"></td>
+            </tr>
+            <tr class="details" id="chatgpt">
+              <td colspan="5">
+                   <strong>الموقع:</strong> <a href="https://chatgpt.com/" target="_blank">https://chatgpt.com/</a><br>
+             <strong>الشرح:</strong> نموذج ذكاء اصطناعي متطور من شركة OpenAI للتفاعل اللغوي المتقدم.<br>
+                    <img src="img/chatgpt.jpg" alt="Logo ChatGPT">
+                </td>
+            </tr>
+
+
+            <tr>
+            <td>Comet AI Browser</td>
+            <td>Perplexity AI</td>
+                <td>متصفح ويب ذكي</td>
+          <td>مجاني</td>
+                <td><input type="button" value="تفاصيل" onclick="toggleDetails('comet')"></td>
+            </tr>
+            <tr class="details" id="comet">
+                <td colspan="5">
+                <strong>الموقع:</strong> <a href="https://www.perplexity.ai/" target="_blank">https://www.perplexity.ai/</a><br>
+                   <strong>الشرح:</strong> متصفح ويب مدعوم بالذكاء الاصطناعي لتجربة بحث أسرع وأكثر ذكاءً.<br>
+               <img src="img/Comet AI Browser.jpg" alt="Logo Comet">
+                </td>
+            </tr>
+
+
+            <tr>
+            <td>Gemini</td>
+            <td>Google</td>
+                <td>البحث الذكي وتوليد النصوص</td>
+             <td>مجاني</td>
+                <td><input type="button" value="تفاصيل" onclick="toggleDetails('gemini')"></td>
+        </tr>
+        <tr class="details" id="gemini">
+                <td colspan="5">
+                 <strong>الموقع:</strong> <a href="https://gemini.google.com/" target="_blank">https://gemini.google.com/</a><br>
+                    <strong>الشرح:</strong> أداة ذكاء اصطناعي متقدمة من Google لتحليل البيانات وتوليد النصوص.<br>
+                    <img src="img/gemini.png" alt="Logo Gemini">
+                </td>
+            </tr>
+
+
+            <tr>
+              <td>Copilot</td>
+           <td>GitHub</td>
+             <td>المساعدة البرمجية</td>
+        <td>مدفوع</td>
+         <td><input type="button" value="تفاصيل" onclick="toggleDetails('copilot')"></td>
+            </tr>
+            <tr class="details" id="copilot">
+            <td colspan="5">
+                    <strong>الموقع:</strong> <a href="https://github.com/features/copilot" target="_blank">https://github.com/features/copilot</a><br>
+                    <strong>الشرح:</strong> مساعد برمجي ذكي من GitHub يساعد المطورين على كتابة الأكواد بشكل أسرع وأكثر دقة.<br>
+                    <img src="img/Copilot.jpg" alt="Logo Copilot">
+             </td>
+         </tr>
+         <tr>
+          <td>Siri</td>
+          <td>Apple</td>
+              <td>المساعد الصوتي</td>
+         <td>مجاني</td>
+           <td><input type="button" value="تفاصيل" onclick="toggleDetails('siri')"></td>
+       </tr>
+       <tr class="details" id="siri">
+          <td colspan="5">
+                    <strong>الموقع:</strong> <a href="https://www.apple.com/siri/" target="_blank">https://www.apple.com/siri/</a><br>
+                    <strong>الشرح:</strong> المساعد الصوتي الذكي من Apple لتسهيل المهام اليومية والتفاعل الصوتي مع الجهاز.<br>
+                    <img src="img/siri.jpg" alt="Logo Siri">
+        </td>
+    </tr>
+ </tbody>
+    </table>
+
+   <button id="addAppBtn" class="add-btn">➕ إضافة تطبيق</button>
+
+   <script>
+     function toggleDetails(id) {
+            const row = document.getElementById(id);
+        if (row.style.display === 'table-row') {
+            row.style.display = 'none';
+       } else {
+               row.style.display = 'table-row';
+         }
+        }
+$(document).ready(function() {
+     $("#addAppBtn").click(function() {
+         window.location.href = "add_app.html";
+            });
+        });
+    </script>
+</body>
+</html>
